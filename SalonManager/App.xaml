@@ -1,9 +1,15 @@
 ﻿<Application x:Class="SalonManager.App"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:local="clr-namespace:SalonManager"
-             StartupUri="Views/MainWindow.xaml">
+             xmlns:vm="clr-namespace:SalonManager.ViewModels.Pages"
+             xmlns:pages="clr-namespace:SalonManager.Views.Pages">
     <Application.Resources>
-         
+        <!-- страницы: вью-модель -> представление -->
+        <DataTemplate DataType="{x:Type vm:DashboardViewModel}">
+            <pages:DashboardPage />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:StubPageViewModel}">
+            <pages:StubPage />
+        </DataTemplate>
     </Application.Resources>
 </Application>

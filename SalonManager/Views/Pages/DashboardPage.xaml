@@ -1,0 +1,9 @@
+<UserControl x:Class="SalonManager.Views.Pages.DashboardPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel>
+        <TextBlock Text="{Binding Today}" FontSize="15" Foreground="Gray" />
+        <TextBlock Text="Здесь будут записи на сегодня, выручка за день и материалы на исходе."
+                   Margin="0,16,0,0" FontSize="14" TextWrapping="Wrap" />
+    </StackPanel>
+</UserControl>
