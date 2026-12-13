@@ -32,16 +32,54 @@ public partial class App : Application
         services.AddSingleton<IDialogService, DialogService>();
         services.AddSingleton<INavigationService, NavigationService>();
 
+        services.AddSingleton<IAuthService, AuthService>();
+
+        services.AddTransient<LoginViewModel>();
         services.AddTransient<MainViewModel>();
         services.AddTransient<DashboardViewModel>();
         services.AddTransient<StubPageViewModel>();
     }
 
-    protected override async void OnStartup(StartupEventArgs e)
+    protected override void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
+        ShutdownMode = ShutdownMode.OnExplicitShutdown;
+        ShowLogin();
+    }
+
+    /// <summary>Окно входа открывается модально; если его закрыли без входа, программа завершается.</summary>
+    private void ShowLogin()
+    {
+        var vm = Services.GetRequiredService<LoginViewModel>();
+        var window = new LoginWindow { DataContext = vm };
+        vm.Succeeded += () => window.DialogResult = true;
+
+        if (window.ShowDialog() == true)
+            ShowMain();
+        else
+            Shutdown();
+    }
+
+    private async void ShowMain()
+    {
         var vm = Services.GetRequiredService<MainViewModel>();
-        new MainWindow { DataContext = vm }.Show();
+        var window = new MainWindow { DataContext = vm };
+        var logout = false;
+
+        vm.LogoutRequested += () =>
+        {
+            logout = true;
+            window.Close();
+        };
+        window.Closed += (_, _) =>
+        {
+            if (logout)
+                ShowLogin();
+            else
+                Shutdown();
+        };
+
+        window.Show();
         await vm.StartAsync();
     }
 

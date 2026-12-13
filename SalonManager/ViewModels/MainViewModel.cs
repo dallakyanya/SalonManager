@@ -10,15 +10,32 @@ namespace SalonManager.ViewModels;
 public partial class MainViewModel : ViewModelBase
 {
     private readonly INavigationService _navigation;
+    private readonly IAuthService _auth;
+    private readonly IDialogService _dialogs;
+
+    /// <summary>Пользователь нажал «Выйти».</summary>
+    public event Action? LogoutRequested;
+
+    public string EmployeeName => _auth.CurrentEmployee?.FullName ?? "";
+
+    public string RoleName => _auth.CurrentEmployee?.Role switch
+    {
+        EmployeeRole.Owner => "Управляющий",
+        EmployeeRole.Administrator => "Администратор",
+        EmployeeRole.Master => "Мастер",
+        _ => ""
+    };
 
     public ObservableCollection<MenuEntry> Menu { get; } = new();
 
     [ObservableProperty]
     private ViewModelBase? _currentPage;
 
-    public MainViewModel(INavigationService navigation)
+    public MainViewModel(INavigationService navigation, IAuthService auth, IDialogService dialogs)
     {
         _navigation = navigation;
+        _auth = auth;
+        _dialogs = dialogs;
         _navigation.Navigated += page => CurrentPage = page;
 
         const EmployeeRole O = EmployeeRole.Owner, A = EmployeeRole.Administrator, M = EmployeeRole.Master;
@@ -31,6 +48,11 @@ public partial class MainViewModel : ViewModelBase
         Menu.Add(new MenuEntry("Склад материалов", "", typeof(StubPageViewModel), O, A, M));
         Menu.Add(new MenuEntry("Отчёты", "", typeof(StubPageViewModel), O, A));
         Menu.Add(new MenuEntry("Настройки", "", typeof(StubPageViewModel), O));
+
+        // оставляем только разделы, разрешённые роли вошедшего сотрудника
+        var role = _auth.CurrentEmployee?.Role;
+        foreach (var entry in Menu.Where(m => role == null || !m.Roles.Contains(role.Value)).ToList())
+            Menu.Remove(entry);
     }
 
     public Task StartAsync() => OpenAsync(Menu.First());
@@ -41,5 +63,15 @@ public partial class MainViewModel : ViewModelBase
         foreach (var item in Menu)
             item.IsSelected = item == entry;
         await _navigation.GoToAsync(entry.PageType, entry.Title);
+    }
+
+    [RelayCommand]
+    private void Logout()
+    {
+        if (_dialogs.Ask("Выйти из программы под текущим пользователем?"))
+        {
+            _auth.SignOut();
+            LogoutRequested?.Invoke();
+        }
     }
 }
