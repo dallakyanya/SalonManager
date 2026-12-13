@@ -4,6 +4,11 @@
              xmlns:vm="clr-namespace:SalonManager.ViewModels.Pages"
              xmlns:pages="clr-namespace:SalonManager.Views.Pages">
     <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Resources/Theme.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
         <!-- страницы: вью-модель -> представление -->
         <DataTemplate DataType="{x:Type vm:DashboardViewModel}">
             <pages:DashboardPage />
@@ -11,5 +16,6 @@
         <DataTemplate DataType="{x:Type vm:StubPageViewModel}">
             <pages:StubPage />
         </DataTemplate>
+        </ResourceDictionary>
     </Application.Resources>
 </Application>

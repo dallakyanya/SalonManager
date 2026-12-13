@@ -5,15 +5,15 @@
         WindowStartupLocation="CenterScreen">
     <DockPanel>
         <!-- меню -->
-        <Border DockPanel.Dock="Left" Width="240" Background="#006978">
+        <Border DockPanel.Dock="Left" Width="240" Background="{StaticResource Accent}">
             <DockPanel>
                 <TextBlock DockPanel.Dock="Top" Text="Салон-Менеджер" FontSize="19" FontWeight="Bold"
                            Foreground="White" Margin="20,20,20,24" />
-                <Border DockPanel.Dock="Bottom" Background="#005662" Padding="20,14">
+                <Border DockPanel.Dock="Bottom" Background="{StaticResource AccentDark}" Padding="20,14">
                     <StackPanel>
                         <TextBlock Text="{Binding EmployeeName}" Foreground="White" FontWeight="SemiBold" TextWrapping="Wrap" />
                         <TextBlock Text="{Binding RoleName}" Foreground="#B2DFE4" Margin="0,2,0,10" />
-                        <Button Content="Выйти" Command="{Binding LogoutCommand}" HorizontalAlignment="Left" Padding="16,4" />
+                        <Button Content="Выйти" Command="{Binding LogoutCommand}" HorizontalAlignment="Left" Style="{StaticResource OutlineButton}" />
                     </StackPanel>
                 </Border>
                 <ItemsControl ItemsSource="{Binding Menu}">
@@ -22,8 +22,7 @@
                             <ToggleButton IsChecked="{Binding IsSelected, Mode=OneWay}"
                                           Command="{Binding DataContext.OpenCommand, RelativeSource={RelativeSource AncestorType=Window}}"
                                           CommandParameter="{Binding}"
-                                          HorizontalContentAlignment="Left" Padding="20,9" Background="Transparent"
-                                          Foreground="White" BorderThickness="0">
+                                          Style="{StaticResource MenuButton}">
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Text="{Binding Icon}" FontFamily="Segoe MDL2 Assets" FontSize="15"
                                                VerticalAlignment="Center" Width="28" />
