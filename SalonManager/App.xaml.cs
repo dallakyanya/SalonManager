@@ -49,7 +49,31 @@ public partial class App : Application
     {
         base.OnStartup(e);
         ShutdownMode = ShutdownMode.OnExplicitShutdown;
+
+        if (!PrepareDatabase())
+        {
+            Shutdown();
+            return;
+        }
         ShowLogin();
+    }
+
+    /// <summary>Создаёт папку с данными, применяет миграции и заполняет справочники.</summary>
+    private static bool PrepareDatabase()
+    {
+        try
+        {
+            System.IO.Directory.CreateDirectory(AppPaths.DataFolder);
+            using var db = Services.GetRequiredService<IDbContextFactory<SalonDbContext>>().CreateDbContext();
+            DbSeeder.Seed(db);
+            return true;
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show("Не удалось подготовить базу данных:\n" + ex.Message, "Салон-Менеджер",
+                MessageBoxButton.OK, MessageBoxImage.Error);
+            return false;
+        }
     }
 
     /// <summary>Окно входа открывается модально; если его закрыли без входа, программа завершается.</summary>

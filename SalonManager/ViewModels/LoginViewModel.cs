@@ -26,7 +26,7 @@ public partial class LoginViewModel : ViewModelBase
 
     // Пароль передаётся из PasswordBox параметром команды и не хранится в свойстве вью-модели.
     [RelayCommand]
-    private void SignIn(object? parameter)
+    private async Task SignInAsync(object? parameter)
     {
         var password = (parameter as PasswordBox)?.Password ?? "";
         if (string.IsNullOrWhiteSpace(Login) || password.Length == 0)
@@ -35,10 +35,18 @@ public partial class LoginViewModel : ViewModelBase
             return;
         }
 
-        if (!_auth.SignIn(Login, password))
+        IsBusy = true;
+        try
         {
-            Error = "Неверный логин или пароль";
-            return;
+            if (!await _auth.SignInAsync(Login, password))
+            {
+                Error = "Неверный логин или пароль";
+                return;
+            }
+        }
+        finally
+        {
+            IsBusy = false;
         }
 
         Error = null;

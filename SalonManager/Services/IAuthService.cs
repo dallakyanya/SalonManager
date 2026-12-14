@@ -6,7 +6,7 @@ public interface IAuthService
 {
     Employee? CurrentEmployee { get; }
 
-    bool SignIn(string login, string password);
+    Task<bool> SignInAsync(string login, string password);
 
     void SignOut();
 }
