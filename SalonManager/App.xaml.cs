@@ -1,5 +1,8 @@
 using System.Windows;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using SalonManager.Data;
+using SalonManager.Helpers;
 using SalonManager.Services;
 using SalonManager.ViewModels;
 using SalonManager.ViewModels.Pages;
@@ -29,6 +32,8 @@ public partial class App : Application
 
     private static void RegisterServices(IServiceCollection services)
     {
+        services.AddDbContextFactory<SalonDbContext>(o => o.UseSqlite(AppPaths.ConnectionString));
+
         services.AddSingleton<IDialogService, DialogService>();
         services.AddSingleton<INavigationService, NavigationService>();
 

@@ -482,3 +482,8 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+
+# база данных и временные файлы dotnet ef
+*.db
+*.db-shm
+*.db-wal
