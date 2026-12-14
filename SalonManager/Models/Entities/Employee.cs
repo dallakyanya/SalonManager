@@ -14,4 +14,11 @@ public class Employee
     public string? Login { get; set; }
     public string? PasswordHash { get; set; }
     public bool IsActive { get; set; } = true;
+
+    /// <summary>Услуги, которые выполняет мастер.</summary>
+    public List<Service> Services { get; set; } = new();
+    public List<WorkShift> Shifts { get; set; } = new();
+    public List<Appointment> Appointments { get; set; } = new();
+
+    public bool CanPerform(int serviceId) => Services.Any(s => s.Id == serviceId);
 }
