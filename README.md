@@ -16,4 +16,21 @@ C# 12, .NET 8, WPF, MVVM (CommunityToolkit.Mvvm), Entity Framework Core 8, SQLit
 dotnet run --project SalonManager
 ```
 
+С тестовыми данными (4 мастера, 20 услуг, 50 клиентов, записи на две недели вперёд):
+
+```
+dotnet run --project SalonManager -- --demo
+```
+
+Данные добавляются, только если в базе ещё нет клиентов.
+База лежит в `%LocalAppData%\SalonManager\salon.db`, чтобы начать заново, её можно удалить.
+
+| Логин | Пароль | Роль |
+|---|---|---|
+| owner | owner | управляющий |
+| admin | admin | администратор |
+| master | master | мастер |
+
+Тесты: `dotnet test`
+
 Автор: Даллакян Ю. А., группа 2407в1.
