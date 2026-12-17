@@ -8,6 +8,7 @@ using SalonManager.Data;
 using SalonManager.Helpers;
 using SalonManager.Services;
 using SalonManager.ViewModels;
+using SalonManager.ViewModels.Dialogs;
 using SalonManager.ViewModels.Pages;
 using SalonManager.Views;
 
@@ -44,6 +45,9 @@ public partial class App : Application
         services.AddSingleton<IClientService, ClientService>();
         services.AddSingleton<ICatalogService, CatalogService>();
         services.AddSingleton<IEmployeeService, EmployeeService>();
+        services.AddSingleton<IScheduleService, ScheduleService>();
+        services.AddSingleton<IAppointmentService, AppointmentService>();
+        services.AddSingleton(TimeProvider.System);
 
         services.AddTransient<LoginViewModel>();
         services.AddTransient<MainViewModel>();
@@ -52,6 +56,9 @@ public partial class App : Application
         services.AddTransient<ClientsViewModel>();
         services.AddTransient<CatalogViewModel>();
         services.AddTransient<EmployeesViewModel>();
+        services.AddTransient<WorkScheduleViewModel>();
+        services.AddTransient<ScheduleViewModel>();
+        services.AddTransient<AppointmentEditViewModel>();
     }
 
     protected override void OnStartup(StartupEventArgs e)
@@ -60,7 +67,7 @@ public partial class App : Application
         ShutdownMode = ShutdownMode.OnExplicitShutdown;
         UseRussianFormats();
 
-        if (!PrepareDatabase())
+        if (!PrepareDatabase(demo: e.Args.Contains("--demo")))
         {
             Shutdown();
             return;
@@ -81,13 +88,15 @@ public partial class App : Application
     }
 
     /// <summary>Создаёт папку с данными, применяет миграции и заполняет справочники.</summary>
-    private static bool PrepareDatabase()
+    private static bool PrepareDatabase(bool demo)
     {
         try
         {
             System.IO.Directory.CreateDirectory(AppPaths.DataFolder);
             using var db = Services.GetRequiredService<IDbContextFactory<SalonDbContext>>().CreateDbContext();
             DbSeeder.Seed(db);
+            if (demo)
+                DemoSeeder.Fill(db, DateTime.Now);
             return true;
         }
         catch (Exception ex)

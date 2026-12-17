@@ -19,8 +19,7 @@
                 <ItemsControl ItemsSource="{Binding Menu}">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
-                            <ToggleButton IsChecked="{Binding IsSelected, Mode=OneWay}"
-                                          Command="{Binding DataContext.OpenCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                            <Button Command="{Binding DataContext.OpenCommand, RelativeSource={RelativeSource AncestorType=Window}}"
                                           CommandParameter="{Binding}"
                                           Style="{StaticResource MenuButton}">
                                 <StackPanel Orientation="Horizontal">
@@ -28,7 +27,7 @@
                                                VerticalAlignment="Center" Width="28" />
                                     <TextBlock Text="{Binding Title}" FontSize="14" />
                                 </StackPanel>
-                            </ToggleButton>
+                            </Button>
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
@@ -42,7 +41,7 @@
                 <RowDefinition Height="*" />
             </Grid.RowDefinitions>
             <TextBlock Text="{Binding CurrentPage.Title}" FontSize="24" FontWeight="SemiBold" Margin="0,0,0,18" />
-            <ContentControl Grid.Row="1" Content="{Binding CurrentPage}" />
+            <ContentControl Grid.Row="1" Content="{Binding CurrentPage}" Validation.ErrorTemplate="{x:Null}" />
         </Grid>
     </DockPanel>
 </Window>

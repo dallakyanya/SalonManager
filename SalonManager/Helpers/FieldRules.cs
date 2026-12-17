@@ -11,7 +11,7 @@ public static class FieldRules
             ? n : null;
 
     public static ValidationResult? Phone(string? value, ValidationContext _) =>
-        Check(PhoneFormatter.Normalize(value) != null, "Номер из 10 цифр, например 913 000-00-01");
+        Check(PhoneFormatter.Normalize(value) != null, "Например: 913 000-00-01");
 
     public static ValidationResult? Percent(string? value, ValidationContext _) =>
         Check(ToNumber(value) is >= 0 and <= 100, "Число от 0 до 100");

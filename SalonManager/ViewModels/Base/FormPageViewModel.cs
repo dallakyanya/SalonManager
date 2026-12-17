@@ -30,6 +30,8 @@ public abstract partial class FormPageViewModel : ViewModelBase
         FormTitle = title;
         FormError = null;
         ClearErrors();
+        // ClearErrors сообщает об изменениях раньше, чем сбрасывает HasErrors, поэтому обновляем кнопку сами
+        SaveCommand.NotifyCanExecuteChanged();
         IsFormOpen = true;
     }
 

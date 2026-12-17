@@ -58,12 +58,12 @@
     </Style>
 
     <!-- пункт бокового меню -->
-    <Style x:Key="MenuButton" TargetType="ToggleButton">
+    <Style x:Key="MenuButton" TargetType="Button">
         <Setter Property="Foreground" Value="White" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="Template">
             <Setter.Value>
-                <ControlTemplate TargetType="ToggleButton">
+                <ControlTemplate TargetType="Button">
                     <Grid>
                         <Border x:Name="Root" Background="Transparent" Padding="20,10">
                             <ContentPresenter />
@@ -74,10 +74,10 @@
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter TargetName="Root" Property="Background" Value="{StaticResource AccentHover}" />
                         </Trigger>
-                        <Trigger Property="IsChecked" Value="True">
+                        <DataTrigger Binding="{Binding IsSelected}" Value="True">
                             <Setter TargetName="Root" Property="Background" Value="{StaticResource AccentDark}" />
                             <Setter TargetName="Marker" Property="Visibility" Value="Visible" />
-                        </Trigger>
+                        </DataTrigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>
@@ -98,8 +98,9 @@
     <!-- ошибка показывается справа внизу под полем -->
     <ControlTemplate x:Key="ErrorUnderField">
         <Grid>
-            <AdornedElementPlaceholder x:Name="Target" />
-            <Border BorderBrush="{StaticResource Danger}" BorderThickness="1.5" CornerRadius="2" />
+            <Border BorderBrush="{StaticResource Danger}" BorderThickness="1.5" CornerRadius="2" HorizontalAlignment="Left">
+                <AdornedElementPlaceholder x:Name="Target" />
+            </Border>
             <TextBlock Text="{Binding ElementName=Target, Path=AdornedElement.(Validation.Errors)/ErrorContent}" FontSize="11"
                        Foreground="{StaticResource Danger}" VerticalAlignment="Bottom" Margin="0,0,0,-15" />
         </Grid>
