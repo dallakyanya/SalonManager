@@ -41,9 +41,9 @@ public partial class MainViewModel : ViewModelBase
         const EmployeeRole O = EmployeeRole.Owner, A = EmployeeRole.Administrator, M = EmployeeRole.Master;
         Menu.Add(new MenuEntry("Главная", "", typeof(DashboardViewModel), O, A, M));
         Menu.Add(new MenuEntry("Журнал записи", "", typeof(StubPageViewModel), O, A, M));
-        Menu.Add(new MenuEntry("Клиенты", "", typeof(StubPageViewModel), O, A));
-        Menu.Add(new MenuEntry("Услуги и цены", "", typeof(StubPageViewModel), O, A, M));
-        Menu.Add(new MenuEntry("Сотрудники", "", typeof(StubPageViewModel), O, A));
+        Menu.Add(new MenuEntry("Клиенты", "", typeof(ClientsViewModel), O, A));
+        Menu.Add(new MenuEntry("Услуги и цены", "", typeof(CatalogViewModel), O, A, M));
+        Menu.Add(new MenuEntry("Сотрудники", "", typeof(EmployeesViewModel), O, A));
         Menu.Add(new MenuEntry("График работы", "", typeof(StubPageViewModel), O, A, M));
         Menu.Add(new MenuEntry("Склад материалов", "", typeof(StubPageViewModel), O, A, M));
         Menu.Add(new MenuEntry("Отчёты", "", typeof(StubPageViewModel), O, A));

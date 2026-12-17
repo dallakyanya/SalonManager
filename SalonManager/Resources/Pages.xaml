@@ -7,4 +7,6 @@
     <DataTemplate DataType="{x:Type vm:DashboardViewModel}"><pages:DashboardPage /></DataTemplate>
     <DataTemplate DataType="{x:Type vm:StubPageViewModel}"><pages:StubPage /></DataTemplate>
     <DataTemplate DataType="{x:Type vm:ClientsViewModel}"><pages:ClientsPage /></DataTemplate>
+    <DataTemplate DataType="{x:Type vm:CatalogViewModel}"><pages:CatalogPage /></DataTemplate>
+    <DataTemplate DataType="{x:Type vm:EmployeesViewModel}"><pages:EmployeesPage /></DataTemplate>
 </ResourceDictionary>

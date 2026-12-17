@@ -42,12 +42,16 @@ public partial class App : Application
 
         services.AddSingleton<IAuthService, AuthService>();
         services.AddSingleton<IClientService, ClientService>();
+        services.AddSingleton<ICatalogService, CatalogService>();
+        services.AddSingleton<IEmployeeService, EmployeeService>();
 
         services.AddTransient<LoginViewModel>();
         services.AddTransient<MainViewModel>();
         services.AddTransient<DashboardViewModel>();
         services.AddTransient<StubPageViewModel>();
         services.AddTransient<ClientsViewModel>();
+        services.AddTransient<CatalogViewModel>();
+        services.AddTransient<EmployeesViewModel>();
     }
 
     protected override void OnStartup(StartupEventArgs e)

@@ -1,0 +1,59 @@
+<UserControl x:Class="SalonManager.Views.Pages.CatalogPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <DockPanel>
+            <Button DockPanel.Dock="Top" Content="Новая услуга" Command="{Binding AddCommand}" Style="{StaticResource AccentButton}"
+                    HorizontalAlignment="Left" Margin="0,0,0,12" Visibility="{Binding CanEdit, Converter={StaticResource BoolToVisibility}}" />
+            <DataGrid ItemsSource="{Binding Services}" SelectedItem="{Binding Selected}">
+                <DataGrid.RowStyle>
+                    <Style TargetType="DataGridRow">
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsActive}" Value="False"><Setter Property="Opacity" Value="0.45" /></DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </DataGrid.RowStyle>
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Категория" Binding="{Binding Category.Name}" Width="170" />
+                    <DataGridTextColumn Header="Услуга" Binding="{Binding Name}" Width="*" />
+                    <DataGridTextColumn Header="Время" Binding="{Binding DurationMinutes, StringFormat={}{0} мин}" Width="80" />
+                    <DataGridTextColumn Header="Цена" Binding="{Binding Price, StringFormat={}{0:N0} ₽}" Width="85" />
+                    <DataGridTextColumn Header="Мастеров" Binding="{Binding Masters.Count}" Width="85" />
+                </DataGrid.Columns>
+            </DataGrid>
+        </DockPanel>
+
+        <Border Grid.Column="1" Width="350" Margin="18,0,0,0" VerticalAlignment="Top" Style="{StaticResource Card}"
+                Visibility="{Binding IsFormOpen, Converter={StaticResource BoolToVisibility}}">
+            <StackPanel>
+                <TextBlock Text="{Binding FormTitle}" FontSize="17" FontWeight="SemiBold" />
+                <TextBlock Text="Название" Style="{StaticResource Caption}" />
+                <TextBox Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock Text="Категория (можно ввести новую)" Style="{StaticResource Caption}" />
+                <ComboBox ItemsSource="{Binding Categories}" Text="{Binding Category, UpdateSourceTrigger=PropertyChanged}" IsEditable="True" />
+                <UniformGrid Columns="2">
+                    <StackPanel Margin="0,0,8,0">
+                        <TextBlock Text="Длительность, мин" Style="{StaticResource Caption}" />
+                        <ComboBox ItemsSource="{Binding Durations}" SelectedItem="{Binding Duration}" />
+                    </StackPanel>
+                    <StackPanel Margin="8,0,0,0">
+                        <TextBlock Text="Цена, ₽" Style="{StaticResource Caption}" />
+                        <TextBox Text="{Binding Price, UpdateSourceTrigger=PropertyChanged}" />
+                    </StackPanel>
+                </UniformGrid>
+                <CheckBox Content="Доступна для записи" IsChecked="{Binding IsActive}" Margin="0,18,0,0" />
+                <TextBlock Text="{Binding FormError}" Foreground="{StaticResource Danger}" TextWrapping="Wrap" Margin="0,10,0,0" />
+                <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                    <Button Content="Сохранить" Command="{Binding SaveCommand}" Style="{StaticResource AccentButton}" />
+                    <Button Content="Закрыть" Command="{Binding CloseFormCommand}" Style="{StaticResource LightButton}" Margin="8,0,0,0" />
+                    <Button Content="Удалить" Command="{Binding RemoveCommand}" Style="{StaticResource LightButton}" Margin="8,0,0,0"
+                            Visibility="{Binding IsExisting, Converter={StaticResource BoolToVisibility}}" />
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>
