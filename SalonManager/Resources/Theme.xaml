@@ -84,9 +84,87 @@
         </Setter>
     </Style>
 
+    <!-- кнопка на светлом фоне -->
+    <Style x:Key="LightButton" TargetType="Button" BasedOn="{StaticResource AccentButton}">
+        <Setter Property="Background" Value="{StaticResource AccentSoft}" />
+        <Setter Property="Foreground" Value="{StaticResource AccentDark}" />
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Foreground" Value="White" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!-- ошибка показывается справа внизу под полем -->
+    <ControlTemplate x:Key="ErrorUnderField">
+        <Grid>
+            <AdornedElementPlaceholder x:Name="Target" />
+            <Border BorderBrush="{StaticResource Danger}" BorderThickness="1.5" CornerRadius="2" />
+            <TextBlock Text="{Binding ElementName=Target, Path=AdornedElement.(Validation.Errors)/ErrorContent}" FontSize="11"
+                       Foreground="{StaticResource Danger}" VerticalAlignment="Bottom" Margin="0,0,0,-15" />
+        </Grid>
+    </ControlTemplate>
+
     <Style TargetType="TextBox">
         <Setter Property="Padding" Value="7,6" />
         <Setter Property="BorderBrush" Value="{StaticResource FieldBorder}" />
+        <Setter Property="Validation.ErrorTemplate" Value="{StaticResource ErrorUnderField}" />
+    </Style>
+    <Style TargetType="ComboBox">
+        <Setter Property="Padding" Value="7,6" />
+        <Setter Property="Validation.ErrorTemplate" Value="{StaticResource ErrorUnderField}" />
+    </Style>
+    <Style TargetType="DatePicker">
+        <Setter Property="Padding" Value="5,4" />
+        <Setter Property="Validation.ErrorTemplate" Value="{StaticResource ErrorUnderField}" />
+    </Style>
+
+    <!-- подпись поля: отступ сверху оставляет место для ошибки предыдущего поля -->
+    <Style x:Key="Caption" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="#5A6B6E" />
+        <Setter Property="Margin" Value="0,16,0,3" />
+    </Style>
+
+    <!-- белая карточка-панель справа от списка -->
+    <Style x:Key="Card" TargetType="Border">
+        <Setter Property="Background" Value="White" />
+        <Setter Property="BorderBrush" Value="{StaticResource FieldBorder}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="8" />
+        <Setter Property="Padding" Value="20,14" />
+    </Style>
+
+    <Style TargetType="DataGrid">
+        <Setter Property="AutoGenerateColumns" Value="False" />
+        <Setter Property="IsReadOnly" Value="True" />
+        <Setter Property="SelectionMode" Value="Single" />
+        <Setter Property="HeadersVisibility" Value="Column" />
+        <Setter Property="GridLinesVisibility" Value="None" />
+        <Setter Property="AlternatingRowBackground" Value="#F5FAFA" />
+        <Setter Property="BorderBrush" Value="{StaticResource FieldBorder}" />
+        <Setter Property="Background" Value="White" />
+        <Setter Property="RowHeight" Value="34" />
+    </Style>
+    <Style TargetType="DataGridColumnHeader">
+        <Setter Property="Background" Value="{StaticResource AccentSoft}" />
+        <Setter Property="Foreground" Value="{StaticResource AccentDark}" />
+        <Setter Property="Padding" Value="10,8" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style TargetType="DataGridCell">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="DataGridCell">
+                    <Border Background="{TemplateBinding Background}" Padding="10,0"><ContentPresenter VerticalAlignment="Center" /></Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <Trigger Property="IsSelected" Value="True">
+                <Setter Property="Background" Value="#BFE3E8" />
+                <Setter Property="Foreground" Value="Black" />
+            </Trigger>
+        </Style.Triggers>
     </Style>
     <Style TargetType="PasswordBox">
         <Setter Property="Padding" Value="7,6" />

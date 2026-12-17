@@ -1,0 +1,10 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:vm="clr-namespace:SalonManager.ViewModels.Pages"
+                    xmlns:pages="clr-namespace:SalonManager.Views.Pages">
+
+    <!-- вью-модель страницы и её представление -->
+    <DataTemplate DataType="{x:Type vm:DashboardViewModel}"><pages:DashboardPage /></DataTemplate>
+    <DataTemplate DataType="{x:Type vm:StubPageViewModel}"><pages:StubPage /></DataTemplate>
+    <DataTemplate DataType="{x:Type vm:ClientsViewModel}"><pages:ClientsPage /></DataTemplate>
+</ResourceDictionary>

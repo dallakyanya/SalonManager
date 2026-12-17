@@ -1,21 +1,17 @@
 ﻿<Application x:Class="SalonManager.App"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:vm="clr-namespace:SalonManager.ViewModels.Pages"
-             xmlns:pages="clr-namespace:SalonManager.Views.Pages">
+             xmlns:conv="clr-namespace:SalonManager.Converters">
     <Application.Resources>
         <ResourceDictionary>
+            <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
+            <conv:PhoneConverter x:Key="Phone" />
+            <conv:StatusToTextConverter x:Key="StatusText" />
+            <conv:StatusToBrushConverter x:Key="StatusBrush" />
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="Resources/Theme.xaml" />
+                <ResourceDictionary Source="Resources/Pages.xaml" />
             </ResourceDictionary.MergedDictionaries>
-
-        <!-- страницы: вью-модель -> представление -->
-        <DataTemplate DataType="{x:Type vm:DashboardViewModel}">
-            <pages:DashboardPage />
-        </DataTemplate>
-        <DataTemplate DataType="{x:Type vm:StubPageViewModel}">
-            <pages:StubPage />
-        </DataTemplate>
         </ResourceDictionary>
     </Application.Resources>
 </Application>

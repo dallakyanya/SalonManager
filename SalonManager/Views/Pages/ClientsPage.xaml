@@ -1,0 +1,86 @@
+<UserControl x:Class="SalonManager.Views.Pages.ClientsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+
+        <!-- список -->
+        <DockPanel>
+            <DockPanel DockPanel.Dock="Top" Margin="0,0,0,12">
+                <Button DockPanel.Dock="Right" Content="Новый клиент" Command="{Binding AddCommand}" Style="{StaticResource AccentButton}" />
+                <TextBlock Text="&#xE721;" FontFamily="Segoe MDL2 Assets" VerticalAlignment="Center" Margin="0,0,8,0" Foreground="Gray" />
+                <TextBox Text="{Binding Search, UpdateSourceTrigger=PropertyChanged, Delay=200}" Margin="0,0,12,0" ToolTip="Фамилия или телефон" />
+            </DockPanel>
+            <DataGrid ItemsSource="{Binding Clients}" SelectedItem="{Binding Selected}">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="ФИО" Binding="{Binding FullName}" Width="*" />
+                    <DataGridTextColumn Header="Телефон" Binding="{Binding Phone, Converter={StaticResource Phone}}" Width="150" />
+                    <DataGridTextColumn Header="Скидка" Binding="{Binding DiscountPercent, StringFormat={}{0:0.##} %}" Width="75" />
+                </DataGrid.Columns>
+            </DataGrid>
+        </DockPanel>
+
+        <!-- карточка клиента -->
+        <Border Grid.Column="1" Width="430" Margin="18,0,0,0" Style="{StaticResource Card}"
+                Visibility="{Binding IsFormOpen, Converter={StaticResource BoolToVisibility}}">
+            <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,0,6,0">
+                <StackPanel>
+                    <TextBlock Text="{Binding FormTitle}" FontSize="17" FontWeight="SemiBold" />
+                    <TextBlock Text="ФИО" Style="{StaticResource Caption}" />
+                    <TextBox Text="{Binding FullName, UpdateSourceTrigger=PropertyChanged}" />
+                    <UniformGrid Columns="2">
+                        <StackPanel Margin="0,0,8,0">
+                            <TextBlock Text="Телефон" Style="{StaticResource Caption}" />
+                            <TextBox Text="{Binding Phone, UpdateSourceTrigger=LostFocus}" />
+                        </StackPanel>
+                        <StackPanel Margin="8,0,0,0">
+                            <TextBlock Text="Дата рождения" Style="{StaticResource Caption}" />
+                            <DatePicker SelectedDate="{Binding BirthDate}" />
+                        </StackPanel>
+                        <StackPanel Margin="0,0,8,0">
+                            <TextBlock Text="E-mail" Style="{StaticResource Caption}" />
+                            <TextBox Text="{Binding Email, UpdateSourceTrigger=LostFocus}" />
+                        </StackPanel>
+                        <StackPanel Margin="8,0,0,0">
+                            <TextBlock Text="Скидка, %" Style="{StaticResource Caption}" />
+                            <TextBox Text="{Binding Discount, UpdateSourceTrigger=PropertyChanged}" />
+                        </StackPanel>
+                    </UniformGrid>
+                    <TextBlock Text="Примечание (аллергии, пожелания)" Style="{StaticResource Caption}" />
+                    <TextBox Text="{Binding Notes, UpdateSourceTrigger=PropertyChanged}" TextWrapping="Wrap" AcceptsReturn="True" Height="56" MaxLength="500" />
+
+                    <TextBlock Text="{Binding FormError}" Foreground="{StaticResource Danger}" TextWrapping="Wrap" Margin="0,10,0,0" />
+                    <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                        <Button Content="Сохранить" Command="{Binding SaveCommand}" Style="{StaticResource AccentButton}" />
+                        <Button Content="Закрыть" Command="{Binding CloseFormCommand}" Style="{StaticResource LightButton}" Margin="8,0,0,0" />
+                        <Button Content="Удалить" Command="{Binding DeleteCommand}" Style="{StaticResource LightButton}" Margin="8,0,0,0"
+                                Visibility="{Binding IsExisting, Converter={StaticResource BoolToVisibility}}" />
+                    </StackPanel>
+
+                    <!-- история посещений -->
+                    <StackPanel Visibility="{Binding IsExisting, Converter={StaticResource BoolToVisibility}}">
+                        <TextBlock Margin="0,20,0,8"><Run Text="История посещений" FontWeight="SemiBold" /> <Run Text="оплачено всего:" Foreground="Gray" /> <Run Text="{Binding TotalSpent, Mode=OneWay, StringFormat=N0}" FontWeight="SemiBold" /> <Run Text="₽" /></TextBlock>
+                        <ItemsControl ItemsSource="{Binding History}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Background="{Binding Status, Converter={StaticResource StatusBrush}}" CornerRadius="5" Padding="10,6" Margin="0,0,0,5">
+                                        <DockPanel>
+                                            <TextBlock DockPanel.Dock="Right" Text="{Binding Price, StringFormat={}{0:N0} ₽}" FontWeight="SemiBold" />
+                                            <StackPanel>
+                                                <TextBlock Text="{Binding Service.Name}" TextTrimming="CharacterEllipsis" />
+                                                <TextBlock FontSize="11" Foreground="#5A6B6E"><Run Text="{Binding StartTime, StringFormat=dd.MM.yyyy HH:mm}" /><Run Text=", " /><Run Text="{Binding Employee.FullName, Mode=OneWay}" /></TextBlock>
+                                            </StackPanel>
+                                        </DockPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+    </Grid>
+</UserControl>

@@ -1,4 +1,7 @@
+using System.Globalization;
 using System.Windows;
+using System.Windows.Documents;
+using System.Windows.Markup;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using SalonManager.Data;
@@ -38,17 +41,20 @@ public partial class App : Application
         services.AddSingleton<INavigationService, NavigationService>();
 
         services.AddSingleton<IAuthService, AuthService>();
+        services.AddSingleton<IClientService, ClientService>();
 
         services.AddTransient<LoginViewModel>();
         services.AddTransient<MainViewModel>();
         services.AddTransient<DashboardViewModel>();
         services.AddTransient<StubPageViewModel>();
+        services.AddTransient<ClientsViewModel>();
     }
 
     protected override void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
         ShutdownMode = ShutdownMode.OnExplicitShutdown;
+        UseRussianFormats();
 
         if (!PrepareDatabase())
         {
@@ -56,6 +62,18 @@ public partial class App : Application
             return;
         }
         ShowLogin();
+    }
+
+    /// <summary>По умолчанию WPF выводит числа и даты по-английски, включаем русские форматы.</summary>
+    private static void UseRussianFormats()
+    {
+        var russian = CultureInfo.GetCultureInfo("ru-RU");
+        CultureInfo.CurrentCulture = russian;
+        CultureInfo.DefaultThreadCurrentCulture = russian;
+
+        var metadata = () => new FrameworkPropertyMetadata(XmlLanguage.GetLanguage("ru-RU"));
+        FrameworkElement.LanguageProperty.OverrideMetadata(typeof(FrameworkElement), metadata());
+        FrameworkElement.LanguageProperty.OverrideMetadata(typeof(Run), metadata());
     }
 
     /// <summary>Создаёт папку с данными, применяет миграции и заполняет справочники.</summary>
